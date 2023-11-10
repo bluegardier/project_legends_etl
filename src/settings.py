@@ -1,0 +1,25 @@
+import os
+from enum import Enum
+from pydantic_settings import BaseSettings
+
+
+class Settings(BaseSettings):
+    """
+    App Config
+    """
+    # App Config
+    postgres_host: str = os.environ.get("POSTGRES_HOST", "localhost")
+    postgres_port: int = os.environ.get("POSTGRES_PORT", 5432)
+    postgres_database: str = os.environ.get("POSTGRES_DATABASE", "postgres_legends")
+    postgres_user: str = os.environ.get("POSTGRES_USER", "postgresadmin")
+    postgres_password: str = os.environ.get("POSTGRES_PASSWORD", "postgresadmin")
+    mongo_host: str = os.environ.get("MONGO_HOST", "localhost")
+    mongo_port: int = os.environ.get("MONGO_PORT", 27017)
+    mongo_database: str = os.environ.get("MONGO_DATABASE", "legends-database")
+    mongo_collection: str = os.environ.get("MONGO_COLLECTION", "legends-collection")
+    mongo_user: str = os.environ.get("MONGO_USER", "mongoadmin")
+    mongo_password: str = os.environ.get("MONGO_PASSWORD", "mongoadmin")
+
+    # Handlers Config
+    participants_match_ids_table: str = "participants_match_ids"
+    
