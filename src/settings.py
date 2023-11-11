@@ -1,5 +1,4 @@
 import os
-from enum import Enum
 from pydantic_settings import BaseSettings
 
 
@@ -22,4 +21,5 @@ class Settings(BaseSettings):
 
     # Handlers Config
     participants_match_ids_table: str = "participants_match_ids"
-    
+    participants_match_summary_table: str = "participants_match_summary"
+    match_summary_table: str = "match_summary"

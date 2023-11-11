@@ -18,12 +18,12 @@ class ParticipantId(Base):
     data_version = Column("dataVersion", Integer)
     match_id = Column("matchId", String(255), primary_key=True)
     participants = Column("participants", String(255), primary_key=True)
-    
+
     def __init__(self, data_version, match_id, participants):
         self.data_version = data_version
         self.match_id = match_id
         self.participants = participants
-        
+
     def __repr__(self):
         return f'{self.data_version} {self.match_id} {self.participants}'
 

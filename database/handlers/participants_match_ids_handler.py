@@ -13,7 +13,7 @@ def insert_participants_match_ids_data(dataframe: pd.DataFrame) -> None:
     Args:
         dataframe (pd.DataFrame): Dataframe containing the data for insert.
     """
-    
+
     dataframe.to_sql(
         settings.participants_match_ids_table,
         con=engine,

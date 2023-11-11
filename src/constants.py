@@ -16,14 +16,15 @@ teams_data_dataframe_columns = [
     "towerKills",
 ]
 
-participants_ids_data_columns = [
+participants_ids_dataframe_columns = [
     "dataVersion",
     "matchId",
     "participants"
 ]
 
-participants_dataframe_columns = [
+participants_match_dataframe_columns = [
     "matchId",
+    "gameId",
     "puuid",
     "allInPings",
     "assistMePings",
