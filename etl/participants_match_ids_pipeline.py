@@ -1,5 +1,5 @@
 import pandas as pd
-from src.utils import create_participants_ids_data
+from src.data_parser_utils import create_participants_ids_data
 from database.connections.mongo_conn import client
 from src.settings import Settings
 from database.handlers.participants_match_ids_handler import (

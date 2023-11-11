@@ -1,5 +1,8 @@
 import os
 from pydantic_settings import BaseSettings
+from dotenv import dotenv_values
+
+config = dotenv_values(".env")
 
 
 class Settings(BaseSettings):
@@ -20,10 +23,10 @@ class Settings(BaseSettings):
         )
     mongo_host: str = os.environ.get("MONGO_HOST", "localhost")
     mongo_port: int = os.environ.get("MONGO_PORT", 27017)
-    mongo_database: str = os.environ.get("MONGO_DATABASE", "legends-database")
+    mongo_database: str = os.environ.get("MONGO_DATABASE", "legends_database")
     mongo_collection: str = os.environ.get(
         "MONGO_COLLECTION",
-        "legends-collection"
+        "legends_collection"
         )
     mongo_user: str = os.environ.get("MONGO_USER", "mongoadmin")
     mongo_password: str = os.environ.get("MONGO_PASSWORD", "mongoadmin")
@@ -34,3 +37,8 @@ class Settings(BaseSettings):
     match_summary_table: str = "match_summary"
     teams_summary_table: str = "teams_summary"
     bans_table: str = "bans"
+
+    # Riot Api Config
+    riot_key: str = os.environ.get("RIOT_KEY")
+    region: str = os.environ.get("RIOT_REGION", "br1")
+    puuid: str = os.environ.get("PUUID", config["PUUID"])

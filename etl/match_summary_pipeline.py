@@ -1,5 +1,5 @@
 import pandas as pd
-from src.utils import create_match_summary_data
+from src.data_parser_utils import create_match_summary_data
 from database.connections.mongo_conn import client
 from src.settings import Settings
 from database.handlers.match_summary_handler import insert_match_summary_data
