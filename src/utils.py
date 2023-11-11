@@ -173,8 +173,43 @@ def create_participants_match_data(document: dict) -> pd.DataFrame:
     return dataframe_participants
 
 
-def create_match_summary():
-    pass
+def create_match_summary_data(document: dict) -> pd.DataFrame:
+    """
+    Parses data from JSON to create data for
+    match_summary table
+
+    Args:
+        document (dict): JSON from RIOT API request.
+
+    Returns:
+        pd.DataFrame: Dataframe to be inserted into match_summary table
+    """
+
+    dataframe_parsed_data_list = [
+        [
+            document["metadata"]["matchId"],
+            document["info"]["gameId"],
+            document["info"]["gameCreation"],
+            document["info"]["gameDuration"],
+            document["info"]["gameEndTimestamp"],
+            document["info"]["gameMode"],
+            document["info"]["gameName"],
+            document["info"]["gameStartTimestamp"],
+            document["info"]["gameType"],
+            document["info"]["gameVersion"],
+            document["info"]["mapId"],
+            document["info"]["platformId"],
+            document["info"]["queueId"],
+            document["info"]["tournamentCode"]
+            ]
+        ]
+
+    dataframe_participants = pd.DataFrame(
+        data=dataframe_parsed_data_list,
+        columns=match_summary_dataframe_columns
+    )
+
+    return dataframe_participants
 
 
 def create_participants_ids_data(document: dict) -> pd.DataFrame:

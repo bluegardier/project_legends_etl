@@ -156,6 +156,7 @@ participants_match_dataframe_columns = [
 ]
 
 match_summary_dataframe_columns = [
+    "matchId",
     'gameId',
     'gameCreation',
     'gameDuration',

@@ -12,7 +12,7 @@ collection = database[settings.mongo_collection]
 documents = collection.find()
 
 for document in documents:
-    dataframe_participants = create_participants_ids_data(document)
-    insert_participants_match_ids_data(dataframe_participants)
+    parsed_dataframe = create_participants_ids_data(document)
+    insert_participants_match_ids_data(parsed_dataframe)
 
 client.close()
