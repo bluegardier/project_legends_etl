@@ -1,11 +1,44 @@
 import pandas as pd
 import pandas as pd
 from src.constants import (
+    bans_columns,
     teams_summary_dataframe_columns,
     participants_match_dataframe_columns,
     match_summary_dataframe_columns,
     participants_ids_dataframe_columns,
 )
+
+
+def create_bans_data(document: dict) -> pd.DataFrame:
+    """
+    Parses data from JSON to create data for
+    bans table
+
+    Args:
+        document (dict): JSON from RIOT API request.
+
+    Returns:
+        pd.DataFrame: Dataframe to be insert into bans table
+    """
+    dataframe_data_list = []
+    teams_info = document["info"]["teams"]
+
+    for i in range(len(teams_info)):
+        for j in range(len(teams_info[i]["bans"])):
+            dataframe_parsed_data_list = [
+                document["metadata"]["matchId"],
+                teams_info[i]["bans"][j]["pickTurn"],
+                teams_info[i]["bans"][j]["championId"],
+                ]
+
+            dataframe_data_list.append(dataframe_parsed_data_list)
+
+    parsed_dataframe = pd.DataFrame(
+        data=dataframe_data_list,
+        columns=bans_columns
+    )
+
+    return parsed_dataframe
 
 
 def create_teams_summary_data(document: dict) -> pd.DataFrame:

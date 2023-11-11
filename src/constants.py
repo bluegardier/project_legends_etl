@@ -1,3 +1,9 @@
+bans_columns = [
+    "matchId",
+    "participantId",
+    "championId"
+    ]
+
 teams_summary_dataframe_columns = [
     "matchId",
     "gameId",
