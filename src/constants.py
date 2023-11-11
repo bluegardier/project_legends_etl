@@ -1,5 +1,6 @@
-teams_data_dataframe_columns = [
+teams_summary_dataframe_columns = [
     "matchId",
+    "gameId",
     "teamId",
     "win",
     "baronFirst",
@@ -13,7 +14,7 @@ teams_data_dataframe_columns = [
     "riftHeraldFirst",
     "riftHeraldKills",
     "towerFirst",
-    "towerKills",
+    "towerKills"    
 ]
 
 participants_ids_dataframe_columns = [

@@ -1,16 +1,55 @@
 import pandas as pd
-import json
 import pandas as pd
 from src.constants import (
-    teams_data_dataframe_columns,
+    teams_summary_dataframe_columns,
     participants_match_dataframe_columns,
     match_summary_dataframe_columns,
     participants_ids_dataframe_columns,
 )
 
 
-def create_teams_summary():
-    pass
+def create_teams_summary_data(document: dict) -> pd.DataFrame:
+    """
+    Parses data from JSON to create data for
+    teams_summary table
+
+    Args:
+        document (dict): JSON from RIOT API request.
+
+    Returns:
+        pd.DataFrame: Dataframe to be insert into teams_summary table
+    """
+    dataframe_data_list = []
+    teams_info = document["info"]["teams"]
+
+    for i in range(len(teams_info)):
+        dataframe_parsed_data_list = [
+            document["metadata"]["matchId"],
+            document["info"]["gameId"],
+            teams_info[i]["teamId"],
+            teams_info[i]["win"],
+            teams_info[i]["objectives"]["baron"]["first"],
+            teams_info[i]["objectives"]["baron"]["kills"],
+            teams_info[i]["objectives"]["champion"]["first"],
+            teams_info[i]["objectives"]["champion"]["kills"],
+            teams_info[i]["objectives"]["dragon"]["first"],
+            teams_info[i]["objectives"]["dragon"]["kills"],
+            teams_info[i]["objectives"]["inhibitor"]["first"],
+            teams_info[i]["objectives"]["inhibitor"]["kills"],
+            teams_info[i]["objectives"]["riftHerald"]["first"],
+            teams_info[i]["objectives"]["riftHerald"]["kills"],
+            teams_info[i]["objectives"]["tower"]["first"],
+            teams_info[i]["objectives"]["tower"]["kills"],
+        ]
+
+        dataframe_data_list.append(dataframe_parsed_data_list)
+
+    parsed_dataframe = pd.DataFrame(
+        data=dataframe_data_list,
+        columns=teams_summary_dataframe_columns
+    )
+
+    return parsed_dataframe
 
 
 def create_participants_match_data(document: dict) -> pd.DataFrame:
@@ -25,152 +64,154 @@ def create_participants_match_data(document: dict) -> pd.DataFrame:
         pd.dataFrame: dataframe to be insert into participants_match_id table
     """
     dataframe_data_list = []
-    for i in range(len(document["info"]["participants"])):
+    participants_info = document["info"]["participants"]
+
+    for i in range(len(participants_info)):
         dataframe_parsed_data_list = [
             document["metadata"]["matchId"],
             document["info"]["gameId"],
-            document["info"]["participants"][i]["puuid"],
-            document["info"]["participants"][i]["allInPings"],
-            document["info"]["participants"][i]["assistMePings"],
-            document["info"]["participants"][i]["assists"],
-            document["info"]["participants"][i]["baitPings"],
-            document["info"]["participants"][i]["baronKills"],
-            document["info"]["participants"][i]["basicPings"],
-            document["info"]["participants"][i]["bountyLevel"],
-            document["info"]["participants"][i]["champExperience"],
-            document["info"]["participants"][i]["champLevel"],
-            document["info"]["participants"][i]["championId"],
-            document["info"]["participants"][i]["championName"],
-            document["info"]["participants"][i]["championTransform"],
-            document["info"]["participants"][i]["commandPings"],
-            document["info"]["participants"][i]["consumablesPurchased"],
-            document["info"]["participants"][i]["damageDealtToBuildings"],
-            document["info"]["participants"][i]["damageDealtToObjectives"],
-            document["info"]["participants"][i]["damageDealtToTurrets"],
-            document["info"]["participants"][i]["damageSelfMitigated"],
-            document["info"]["participants"][i]["dangerPings"],
-            document["info"]["participants"][i]["deaths"],
-            document["info"]["participants"][i]["detectorWardsPlaced"],
-            document["info"]["participants"][i]["doubleKills"],
-            document["info"]["participants"][i]["dragonKills"],
-            document["info"]["participants"][i]["eligibleForProgression"],
-            document["info"]["participants"][i]["enemyMissingPings"],
-            document["info"]["participants"][i]["enemyVisionPings"],
-            document["info"]["participants"][i]["firstBloodAssist"],
-            document["info"]["participants"][i]["firstBloodKill"],
-            document["info"]["participants"][i]["firstTowerAssist"],
-            document["info"]["participants"][i]["firstTowerKill"],
-            document["info"]["participants"][i]["gameEndedInEarlySurrender"],
-            document["info"]["participants"][i]["gameEndedInSurrender"],
-            document["info"]["participants"][i]["getBackPings"],
-            document["info"]["participants"][i]["goldEarned"],
-            document["info"]["participants"][i]["goldSpent"],
-            document["info"]["participants"][i]["holdPings"],
-            document["info"]["participants"][i]["individualPosition"],
-            document["info"]["participants"][i]["inhibitorKills"],
-            document["info"]["participants"][i]["inhibitorTakedowns"],
-            document["info"]["participants"][i]["inhibitorsLost"],
-            document["info"]["participants"][i]["item0"],
-            document["info"]["participants"][i]["item1"],
-            document["info"]["participants"][i]["item2"],
-            document["info"]["participants"][i]["item3"],
-            document["info"]["participants"][i]["item4"],
-            document["info"]["participants"][i]["item5"],
-            document["info"]["participants"][i]["item6"],
-            document["info"]["participants"][i]["itemsPurchased"],
-            document["info"]["participants"][i]["killingSprees"],
-            document["info"]["participants"][i]["kills"],
-            document["info"]["participants"][i]["lane"],
-            document["info"]["participants"][i]["largestCriticalStrike"],
-            document["info"]["participants"][i]["largestKillingSpree"],
-            document["info"]["participants"][i]["largestMultiKill"],
-            document["info"]["participants"][i]["longestTimeSpentLiving"],
-            document["info"]["participants"][i]["magicDamageDealt"],
-            document["info"]["participants"][i]["magicDamageDealtToChampions"],
-            document["info"]["participants"][i]["magicDamageTaken"],
-            document["info"]["participants"][i]["needVisionPings"],
-            document["info"]["participants"][i]["neutralMinionsKilled"],
-            document["info"]["participants"][i]["nexusKills"],
-            document["info"]["participants"][i]["nexusLost"],
-            document["info"]["participants"][i]["nexusTakedowns"],
-            document["info"]["participants"][i]["objectivesStolen"],
-            document["info"]["participants"][i]["objectivesStolenAssists"],
-            document["info"]["participants"][i]["onMyWayPings"],
-            document["info"]["participants"][i]["participantId"],
-            document["info"]["participants"][i]["pentaKills"],
-            document["info"]["participants"][i]["physicalDamageDealt"],
-            document["info"]["participants"][i][
+            participants_info[i]["puuid"],
+            participants_info[i]["allInPings"],
+            participants_info[i]["assistMePings"],
+            participants_info[i]["assists"],
+            participants_info[i]["baitPings"],
+            participants_info[i]["baronKills"],
+            participants_info[i]["basicPings"],
+            participants_info[i]["bountyLevel"],
+            participants_info[i]["champExperience"],
+            participants_info[i]["champLevel"],
+            participants_info[i]["championId"],
+            participants_info[i]["championName"],
+            participants_info[i]["championTransform"],
+            participants_info[i]["commandPings"],
+            participants_info[i]["consumablesPurchased"],
+            participants_info[i]["damageDealtToBuildings"],
+            participants_info[i]["damageDealtToObjectives"],
+            participants_info[i]["damageDealtToTurrets"],
+            participants_info[i]["damageSelfMitigated"],
+            participants_info[i]["dangerPings"],
+            participants_info[i]["deaths"],
+            participants_info[i]["detectorWardsPlaced"],
+            participants_info[i]["doubleKills"],
+            participants_info[i]["dragonKills"],
+            participants_info[i]["eligibleForProgression"],
+            participants_info[i]["enemyMissingPings"],
+            participants_info[i]["enemyVisionPings"],
+            participants_info[i]["firstBloodAssist"],
+            participants_info[i]["firstBloodKill"],
+            participants_info[i]["firstTowerAssist"],
+            participants_info[i]["firstTowerKill"],
+            participants_info[i]["gameEndedInEarlySurrender"],
+            participants_info[i]["gameEndedInSurrender"],
+            participants_info[i]["getBackPings"],
+            participants_info[i]["goldEarned"],
+            participants_info[i]["goldSpent"],
+            participants_info[i]["holdPings"],
+            participants_info[i]["individualPosition"],
+            participants_info[i]["inhibitorKills"],
+            participants_info[i]["inhibitorTakedowns"],
+            participants_info[i]["inhibitorsLost"],
+            participants_info[i]["item0"],
+            participants_info[i]["item1"],
+            participants_info[i]["item2"],
+            participants_info[i]["item3"],
+            participants_info[i]["item4"],
+            participants_info[i]["item5"],
+            participants_info[i]["item6"],
+            participants_info[i]["itemsPurchased"],
+            participants_info[i]["killingSprees"],
+            participants_info[i]["kills"],
+            participants_info[i]["lane"],
+            participants_info[i]["largestCriticalStrike"],
+            participants_info[i]["largestKillingSpree"],
+            participants_info[i]["largestMultiKill"],
+            participants_info[i]["longestTimeSpentLiving"],
+            participants_info[i]["magicDamageDealt"],
+            participants_info[i]["magicDamageDealtToChampions"],
+            participants_info[i]["magicDamageTaken"],
+            participants_info[i]["needVisionPings"],
+            participants_info[i]["neutralMinionsKilled"],
+            participants_info[i]["nexusKills"],
+            participants_info[i]["nexusLost"],
+            participants_info[i]["nexusTakedowns"],
+            participants_info[i]["objectivesStolen"],
+            participants_info[i]["objectivesStolenAssists"],
+            participants_info[i]["onMyWayPings"],
+            participants_info[i]["participantId"],
+            participants_info[i]["pentaKills"],
+            participants_info[i]["physicalDamageDealt"],
+            participants_info[i][
                 "physicalDamageDealtToChampions"
                 ],
-            document["info"]["participants"][i]["physicalDamageTaken"],
-            document["info"]["participants"][i]["placement"],
-            document["info"]["participants"][i]["playerAugment1"],
-            document["info"]["participants"][i]["playerAugment2"],
-            document["info"]["participants"][i]["playerAugment3"],
-            document["info"]["participants"][i]["playerAugment4"],
-            document["info"]["participants"][i]["playerSubteamId"],
-            document["info"]["participants"][i]["profileIcon"],
-            document["info"]["participants"][i]["pushPings"],
-            document["info"]["participants"][i]["quadraKills"],
-            document["info"]["participants"][i]["riotIdName"],
-            document["info"]["participants"][i]["riotIdTagline"],
-            document["info"]["participants"][i]["role"],
-            document["info"]["participants"][i]["sightWardsBoughtInGame"],
-            document["info"]["participants"][i]["spell1Casts"],
-            document["info"]["participants"][i]["spell2Casts"],
-            document["info"]["participants"][i]["spell3Casts"],
-            document["info"]["participants"][i]["spell4Casts"],
-            document["info"]["participants"][i]["subteamPlacement"],
-            document["info"]["participants"][i]["summoner1Casts"],
-            document["info"]["participants"][i]["summoner1Id"],
-            document["info"]["participants"][i]["summoner2Casts"],
-            document["info"]["participants"][i]["summoner2Id"],
-            document["info"]["participants"][i]["summonerId"],
-            document["info"]["participants"][i]["summonerLevel"],
-            document["info"]["participants"][i]["summonerName"],
-            document["info"]["participants"][i]["teamEarlySurrendered"],
-            document["info"]["participants"][i]["teamId"],
-            document["info"]["participants"][i]["teamPosition"],
-            document["info"]["participants"][i]["timeCCingOthers"],
-            document["info"]["participants"][i]["timePlayed"],
-            document["info"]["participants"][i]["totalAllyJungleMinionsKilled"],
-            document["info"]["participants"][i]["totalDamageDealt"],
-            document["info"]["participants"][i]["totalDamageDealtToChampions"],
-            document["info"]["participants"][i][
+            participants_info[i]["physicalDamageTaken"],
+            participants_info[i]["placement"],
+            participants_info[i]["playerAugment1"],
+            participants_info[i]["playerAugment2"],
+            participants_info[i]["playerAugment3"],
+            participants_info[i]["playerAugment4"],
+            participants_info[i]["playerSubteamId"],
+            participants_info[i]["profileIcon"],
+            participants_info[i]["pushPings"],
+            participants_info[i]["quadraKills"],
+            participants_info[i]["riotIdName"],
+            participants_info[i]["riotIdTagline"],
+            participants_info[i]["role"],
+            participants_info[i]["sightWardsBoughtInGame"],
+            participants_info[i]["spell1Casts"],
+            participants_info[i]["spell2Casts"],
+            participants_info[i]["spell3Casts"],
+            participants_info[i]["spell4Casts"],
+            participants_info[i]["subteamPlacement"],
+            participants_info[i]["summoner1Casts"],
+            participants_info[i]["summoner1Id"],
+            participants_info[i]["summoner2Casts"],
+            participants_info[i]["summoner2Id"],
+            participants_info[i]["summonerId"],
+            participants_info[i]["summonerLevel"],
+            participants_info[i]["summonerName"],
+            participants_info[i]["teamEarlySurrendered"],
+            participants_info[i]["teamId"],
+            participants_info[i]["teamPosition"],
+            participants_info[i]["timeCCingOthers"],
+            participants_info[i]["timePlayed"],
+            participants_info[i]["totalAllyJungleMinionsKilled"],
+            participants_info[i]["totalDamageDealt"],
+            participants_info[i]["totalDamageDealtToChampions"],
+            participants_info[i][
                 "totalDamageShieldedOnTeammates"
                 ],
-            document["info"]["participants"][i]["totalDamageTaken"],
-            document["info"]["participants"][i]["totalEnemyJungleMinionsKilled"],
-            document["info"]["participants"][i]["totalHeal"],
-            document["info"]["participants"][i]["totalHealsOnTeammates"],
-            document["info"]["participants"][i]["totalMinionsKilled"],
-            document["info"]["participants"][i]["totalTimeCCDealt"],
-            document["info"]["participants"][i]["totalTimeSpentDead"],
-            document["info"]["participants"][i]["totalUnitsHealed"],
-            document["info"]["participants"][i]["tripleKills"],
-            document["info"]["participants"][i]["trueDamageDealt"],
-            document["info"]["participants"][i]["trueDamageDealtToChampions"],
-            document["info"]["participants"][i]["trueDamageTaken"],
-            document["info"]["participants"][i]["turretKills"],
-            document["info"]["participants"][i]["turretTakedowns"],
-            document["info"]["participants"][i]["turretsLost"],
-            document["info"]["participants"][i]["unrealKills"],
-            document["info"]["participants"][i]["visionClearedPings"],
-            document["info"]["participants"][i]["visionScore"],
-            document["info"]["participants"][i]["visionWardsBoughtInGame"],
-            document["info"]["participants"][i]["wardsKilled"],
-            document["info"]["participants"][i]["wardsPlaced"],
-            document["info"]["participants"][i]["win"]
+            participants_info[i]["totalDamageTaken"],
+            participants_info[i]["totalEnemyJungleMinionsKilled"],
+            participants_info[i]["totalHeal"],
+            participants_info[i]["totalHealsOnTeammates"],
+            participants_info[i]["totalMinionsKilled"],
+            participants_info[i]["totalTimeCCDealt"],
+            participants_info[i]["totalTimeSpentDead"],
+            participants_info[i]["totalUnitsHealed"],
+            participants_info[i]["tripleKills"],
+            participants_info[i]["trueDamageDealt"],
+            participants_info[i]["trueDamageDealtToChampions"],
+            participants_info[i]["trueDamageTaken"],
+            participants_info[i]["turretKills"],
+            participants_info[i]["turretTakedowns"],
+            participants_info[i]["turretsLost"],
+            participants_info[i]["unrealKills"],
+            participants_info[i]["visionClearedPings"],
+            participants_info[i]["visionScore"],
+            participants_info[i]["visionWardsBoughtInGame"],
+            participants_info[i]["wardsKilled"],
+            participants_info[i]["wardsPlaced"],
+            participants_info[i]["win"]
             ]
 
         dataframe_data_list.append(dataframe_parsed_data_list)
 
-    dataframe_participants = pd.DataFrame(
+    parsed_dataframe = pd.DataFrame(
         data=dataframe_data_list,
         columns=participants_match_dataframe_columns
     )
 
-    return dataframe_participants
+    return parsed_dataframe
 
 
 def create_match_summary_data(document: dict) -> pd.DataFrame:
@@ -204,12 +245,12 @@ def create_match_summary_data(document: dict) -> pd.DataFrame:
             ]
         ]
 
-    dataframe_participants = pd.DataFrame(
+    parsed_dataframe = pd.DataFrame(
         data=dataframe_parsed_data_list,
         columns=match_summary_dataframe_columns
     )
 
-    return dataframe_participants
+    return parsed_dataframe
 
 
 def create_participants_ids_data(document: dict) -> pd.DataFrame:
@@ -224,7 +265,9 @@ def create_participants_ids_data(document: dict) -> pd.DataFrame:
         pd.DataFrame: Dataframe to be insert into participants_match_id table
     """
     dataframe_data_list = []
-    for i in range(len(document["metadata"]["participants"])):
+    participants_ids = document["metadata"]["participants"]
+
+    for i in range(len(participants_ids)):
         dataframe_parsed_data_list = [
             document["metadata"]["dataVersion"],
             document["metadata"]["matchId"],
@@ -233,9 +276,9 @@ def create_participants_ids_data(document: dict) -> pd.DataFrame:
 
         dataframe_data_list.append(dataframe_parsed_data_list)
 
-    dataframe_participants = pd.DataFrame(
+    parsed_dataframe = pd.DataFrame(
         data=dataframe_data_list,
         columns=participants_ids_dataframe_columns
     )
 
-    return dataframe_participants
+    return parsed_dataframe
