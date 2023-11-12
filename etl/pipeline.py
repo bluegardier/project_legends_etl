@@ -1,6 +1,7 @@
 from riotwatcher import LolWatcher
 from src.settings import Settings
 from database.connections.mongo_conn import client
+from database.connections.riot_conn import lol_watcher
 from dagster import asset, get_dagster_logger
 from database.handlers.bans_handler import insert_bans_data
 from database.handlers.match_summary_handler import insert_match_summary_data
@@ -24,7 +25,6 @@ settings = Settings()
 database = client[settings.mongo_database]
 collection = database[settings.mongo_collection]
 documents = collection.find()
-lol_watcher = LolWatcher(settings.riot_key)
 my_region = settings.region
 
 

@@ -6,7 +6,40 @@ from src.constants import (
     participants_match_dataframe_columns,
     match_summary_dataframe_columns,
     participants_ids_dataframe_columns,
+    champions_columns
 )
+
+
+def create_champions_data(document: dict) -> pd.DataFrame:
+    """
+    Parses data from JSON to create data for
+    champions table
+
+    Args:
+        document (dict): JSON from RIOT API request.
+
+    Returns:
+        pd.DataFrame: Dataframe to be insert into champions table
+    """
+    dataframe_data_list = []
+    champions_info = document["data"]
+
+    for champion in champions_info:
+        champion_list = [
+            champions_info[champion]["id"],
+            champions_info[champion]["key"],
+            champions_info[champion]["version"]
+        ]
+
+        dataframe_data_list.append(champion_list)
+
+    champions_dataframe = pd.DataFrame(
+        data=dataframe_data_list,
+        columns=champions_columns
+        )
+
+    return champions_dataframe
+
 
 
 def create_bans_data(document: dict) -> pd.DataFrame:

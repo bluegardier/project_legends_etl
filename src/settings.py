@@ -37,11 +37,13 @@ class Settings(BaseSettings):
     match_summary_table: str = "match_summary"
     teams_summary_table: str = "teams_summary"
     bans_table: str = "bans"
+    champions_table: str = "champions"
 
     # Riot Api Config
     riot_key: str = os.environ.get("RIOT_KEY", config["RIOT_KEY"])
     region: str = os.environ.get("RIOT_REGION", "br1")
     puuid: str = os.environ.get("PUUID", config["PUUID"])
+    data_dragon_version: str = os.environ.get("DATA_DRAGON_VERSION", "13.22.1")
 
     # Pipeline Config
     start_time: str = os.environ.get("START_TIME", "1689638401")

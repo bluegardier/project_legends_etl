@@ -1,3 +1,9 @@
+champions_columns = [
+    "championName",
+    "championId",
+    "version"
+]
+
 bans_columns = [
     "matchId",
     "participantId",
