@@ -3,7 +3,7 @@
 
 ### Sampling Cutouts
 
-Initial Timestamp: 2023/07/18
+Initial Timestamp: 2023/07/18 (1689638401)
 First Batch: Initial Timestamp - 2023/11/09
 
 

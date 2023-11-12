@@ -5,7 +5,7 @@ from dagster import (
     load_assets_from_modules,
 )
 
-import etl.mongodb_ingestion_pipeline as mongo_pipelines
+import etl.pipeline as mongo_pipelines
 
 all_assets = load_assets_from_modules([mongo_pipelines])
 

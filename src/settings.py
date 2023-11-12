@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     bans_table: str = "bans"
 
     # Riot Api Config
-    riot_key: str = os.environ.get("RIOT_KEY")
+    riot_key: str = os.environ.get("RIOT_KEY", config["RIOT_KEY"])
     region: str = os.environ.get("RIOT_REGION", "br1")
     puuid: str = os.environ.get("PUUID", config["PUUID"])
+
+    # Pipeline Config
+    start_time: str = os.environ.get("START_TIME", "1689638401")
