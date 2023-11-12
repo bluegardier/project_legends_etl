@@ -1,7 +1,7 @@
 from riotwatcher import LolWatcher
 from src.settings import Settings
 from database.connections.mongo_conn import client
-from dagster import AssetIn, asset, get_dagster_logger, op
+from dagster import asset, get_dagster_logger
 from database.handlers.bans_handler import insert_bans_data
 from database.handlers.match_summary_handler import insert_match_summary_data
 from database.handlers.participants_match_ids_handler import (
@@ -11,7 +11,6 @@ from database.handlers.participants_match_summary_handler import (
     insert_participants_match_summary_data
     )
 from database.handlers.teams_summary_handler import insert_teams_summary_data
-from src.utils import date_unix_converter
 from src.data_parser_utils import (
     create_bans_data,
     create_teams_summary_data,
@@ -19,7 +18,6 @@ from src.data_parser_utils import (
     create_participants_ids_data,
     create_participants_match_data
     )
-import os
 
 
 settings = Settings()
@@ -127,7 +125,7 @@ def create_bans_table_data(insert_match_data) -> list:
 def insert_bans_table_data(create_bans_table_data) -> dict:
     for match in create_bans_table_data:
         insert_bans_data(match)
-    
+
     return {"status_code": 200}
 
 
@@ -149,7 +147,7 @@ def insert_match_summary_table_data(
 ) -> dict:
     for match in create_match_summary_table_data:
         insert_match_summary_data(match)
-        
+
     return {"status_code": 200}
 
 @asset
@@ -171,7 +169,7 @@ def insert_participants_ids_table_data(
 ) -> dict:
     for match in create_participants_ids_table_data:
         insert_participants_match_ids_data(match)
-    
+
     return {"status_code": 200}
 
 @asset
@@ -193,7 +191,7 @@ def insert_participants_summary_table_data(
 ) -> dict:
     for match in create_participants_summary_table_data:
         insert_participants_match_summary_data(match)
-    
+
     return {"status_code": 200}
 
 

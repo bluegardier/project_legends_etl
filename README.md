@@ -4,7 +4,8 @@
 ### Sampling Cutouts
 
 Initial Timestamp: 2023/07/18 (1689638401)
-First Batch: Initial Timestamp - 2023/11/09
+
+First Batch: Initial Timestamp - 2023/11/12
 
 
 ### References
@@ -12,12 +13,13 @@ Riot Watcher Docs: https://riot-watcher.readthedocs.io/en/latest/riotwatcher/Lea
 
 
 ### Transformação de Dados
-Criar três tabelas:
+Criar cinco tabelas:
 
 - Tabela Match Summary excluindo as chaves "participants" e "teams"
 - Tabela Teams
 - Tabela Bans
-- Tabela Participants
+- Tabela Participants Ids
+- Tabela Participants Summary
 
 Todas terão PRIMARY_KEY = matchId
 

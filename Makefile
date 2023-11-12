@@ -3,7 +3,7 @@ all: install create-table
 install:
 	pip install .
 
-create-table :
+create-tables :
 	python3 database/models/bans_model.py && \
 	python3 database/models/teams_summary_model.py && \
 	python3 database/models/match_summary_model.py && \
