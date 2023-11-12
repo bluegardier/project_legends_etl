@@ -2,8 +2,15 @@ from riotwatcher import LolWatcher, ApiError
 from src.settings import Settings
 from database.connections.mongo_conn import client
 from dagster import AssetIn, asset, get_dagster_logger
-import json
-import os
+import database.handlers as dbh
+from src.data_parser_utils import (
+    create_bans_data,
+    create_teams_summary_data,
+    create_match_summary_data,
+    create_participants_ids_data,
+    create_participants_match_data
+    )
+
 
 settings = Settings()
 database = client[settings.mongo_database]
@@ -92,3 +99,77 @@ def insert_match_data(fetch_match_data: list) -> None:
     for match in fetch_match_data:
         collection.insert_one(match)
     logger.info("Inserting Data from JSON: FINISHED")
+
+
+def create_bans_table_data(documents) -> list:
+    data_list = []
+    for document in documents:
+        parsed_dataframe = create_bans_data(document)
+        data_list.append(parsed_dataframe)
+
+    return data_list
+
+
+def insert_bans_table_data(data_list):
+    for match in data_list:
+        dbh.insert_bans_data(match)
+
+
+def create_match_summary_table_data(documents) -> list:
+    data_list = []
+    for document in documents:
+        parsed_dataframe = create_match_summary_data(document)
+        data_list.append(parsed_dataframe)
+
+    return data_list
+
+
+def insert_match_summary_table_data(data_list):
+    for match in data_list:
+        dbh.insert_match_summary_data(match)
+
+
+def create_participants_ids_table_data(documents) -> list:
+    data_list = []
+    for document in documents:
+        parsed_dataframe = create_participants_ids_data(document)
+        data_list.append(parsed_dataframe)
+
+    return data_list
+
+
+def insert_participants_ids_table_data(data_list):
+    for match in data_list:
+        dbh.insert_participants_match_ids_data(match)
+
+
+def create_participants_summary_table_data(documents) -> list:
+    data_list = []
+    for document in documents:
+        parsed_dataframe = create_participants_match_data(document)
+        data_list.append(parsed_dataframe)
+
+    return data_list
+
+
+def insert_participants_summary_table_data(data_list):
+    for match in data_list:
+        dbh.insert_participants_match_summary_data(match)
+
+
+def create_team_summary_table_data(documents) -> list:
+    data_list = []
+    for document in documents:
+        parsed_dataframe = create_teams_summary_data(document)
+        data_list.append(parsed_dataframe)
+
+    return data_list
+
+
+def insert_team_summary_table_data(data_list):
+    for match in data_list:
+        dbh.insert_teams_summary_data(match)
+
+
+def close_connection():
+    client.close()
