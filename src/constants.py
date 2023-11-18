@@ -4,6 +4,23 @@ champions_columns = [
     "version"
 ]
 
+single_player_dataframe_columns = [
+    "matchId",
+    "puuid",
+    "killingSprees",
+    "doubleKills",
+    "tripleKills",
+    "quadraKills",
+    "pentaKills",
+    "kills",
+    "deaths",
+    "assists",
+    "summonerLevel",
+    "win",
+    "victoryIndicator",
+]
+
+
 bans_columns = [
     "matchId",
     "participantId",

@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     teams_summary_table: str = "teams_summary"
     bans_table: str = "bans"
     champions_table: str = "champions"
+    enemy_table: str = "enemy"
 
     # Riot Api Config
     riot_key: str = os.environ.get("RIOT_KEY", config["RIOT_KEY"])

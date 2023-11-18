@@ -5,14 +5,17 @@ from dagster import (
     load_assets_from_modules,
 )
 
-import etl.pipeline as mongo_pipelines
+import etl.player_pipeline as player_pipeline
+import etl.enemy_pipeline as enemy_pipeline
 
-all_assets = load_assets_from_modules([mongo_pipelines])
+player_assets = load_assets_from_modules([player_pipeline])
+enemy_assets = load_assets_from_modules([enemy_pipeline])
 
 # Addition: define a job that will materialize the assets
-mongo_job = define_asset_job("mongo_job", selection=AssetSelection.all())
+player_job = define_asset_job("player_etl", selection=AssetSelection.all())
+enemy_job = define_asset_job("enemy_etl", selection=AssetSelection.all())
 
 defs = Definitions(
     assets=all_assets,
-    jobs=[mongo_job],
+    jobs=[player_job, enemy_job],
 )
